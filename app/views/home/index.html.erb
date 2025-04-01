@@ -1,0 +1,46 @@
+<!-- Background Section -->
+<div class="container-fluid bg-overlay d-flex align-items-center justify-content-center min-vh-100">
+  <!-- Centered Form Card -->
+  <div class="card shadow-lg p-4" style="max-width: 600px; background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(0.1px); border-radius: 15px;">
+    <div class="card-body">
+
+      <h1 class="text-center mb-4" style="color: #fff; font-weight: bold;">Find Restaurants Near Your Bus Stop</h1>
+
+      <!-- Form -->
+      <%= form_with url: restaurants_path, method: :get, local: true do |form| %>
+        
+        <!-- PNR Number Field -->
+        <div class="mb-3">
+          <%= form.label :pnr_number, "PNR Number", class: "form-label fw-bold text-light" %>
+          <div class="input-group">
+            <span class="input-group-text bg-warning"><i class="fas fa-ticket-alt"></i></span>
+            <%= form.text_field :pnr_number, value: params[:pnr_number], 
+                  class: "form-control form-control-lg", 
+                  placeholder: "Enter PNR Number", 
+                  style: "border-radius: 10px; background-color: rgba(255, 255, 255, 0.8);" %>
+          </div>
+        </div>
+
+        <!-- Halt Location Field -->
+        <div class="mb-3">
+          <%= form.label :halt_location, "Halt Location", class: "form-label fw-bold text-light" %>
+          <div class="input-group">
+            <span class="input-group-text bg-info"><i class="fas fa-map-marker-alt"></i></span>
+            <%= form.text_field :halt_location, value: params[:halt_location], 
+                  class: "form-control form-control-lg", 
+                  placeholder: "Enter Halt Location", 
+                  style: "border-radius: 10px; background-color: rgba(255, 255, 255, 0.8);" %>
+          </div>
+        </div>
+
+        <!-- Search Button -->
+        <div class="text-center mt-4">
+          <%= form.submit "Search", class: "btn btn-success btn-lg w-100", style: "border-radius: 10px;" %>
+        </div>
+
+      <% end %>
+      <!-- End Form -->
+
+    </div>
+  </div>
+</div>

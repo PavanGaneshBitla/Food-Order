@@ -1,0 +1,45 @@
+<h1 class="text-center text-primary my-4">🛒 Your Cart</h1>
+
+<div class="container">
+  <% if @cart.blank? %>
+    <div class="alert alert-warning text-center">Your cart is empty.</div>
+  <% else %>
+    <table class="table table-bordered table-striped text-center">
+      <thead class="table-dark">
+        <tr>
+          <th>Item</th>
+          <th>Quantity</th>
+          <th>Price</th>
+          <th>Subtotal</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @cart_items.each do |item| %>
+          <% quantity = @cart[item.id.to_s] %>
+          <% subtotal = item.price * quantity %>
+          <tr>
+            <td class="align-middle"><strong><%= item.name %></strong></td>
+            <td class="align-middle">
+              <%= form_with url: update_item_cart_path, method: :patch, local: true, class: "d-flex justify-content-center align-items-center" do |f| %>
+                <%= hidden_field_tag :item_id, item.id %>
+                <%= number_field_tag :quantity, quantity, min: 1, class: "form-control w-50 mx-2 text-center" %>
+                <%= f.submit "Update", class: "btn btn-sm btn-warning" %>
+              <% end %>
+            </td>
+            <td class="align-middle">₹<%= item.price %></td>
+            <td class="align-middle text-success">₹<%= subtotal %></td>
+            <td class="align-middle">
+              <%= button_to "❌ Remove", remove_item_cart_path(item_id: item.id), method: :delete, class: "btn btn-danger btn-sm" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+
+    <div class="mt-4 text-center">
+    <%= link_to "Checkout", new_payment_path, class: "btn btn-primary btn-lg" %>
+  </div>
+  
+  <% end %>
+</div>

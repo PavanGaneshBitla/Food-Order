@@ -1,0 +1,2 @@
+module RestaurantOwners::MenuItemsHelper
+end

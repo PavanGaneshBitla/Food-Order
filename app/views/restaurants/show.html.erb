@@ -1,0 +1,53 @@
+<div class="p-3 text-white" style="background-color: rgba(0, 0, 0, 0.7); border-radius: 10px;">
+  <h1><%= @restaurant.name %></h1>
+  <p>📍 <%= @restaurant.location %></p>
+  <p>📞 <%= @restaurant.phone_number %></p>
+  <p>🚌 Bus Halt: <%= @restaurant.bus_halt %></p>
+  <hr style="border-color: white;">
+</div>
+
+<div class="container my-5">
+ 
+  <% available_items = @restaurant.menu_items.where(availability: true) %>
+  <% if available_items.any? %>
+    <!-- Responsive Grid: 1 column on small devices, 3 columns on md+ -->
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+      <% available_items.each do |item| %>
+        <div class="col">
+          <div class="card h-100 shadow-sm">
+
+            <!-- Item Image -->
+            <% if item.image.attached? %>
+              <%= image_tag item.image,
+                            class: "card-img-top",
+                            style: "height: 300px; object-fit: cover;",
+                            alt: item.name %>
+            <% else %>
+              <!-- Fallback image if none is attached -->
+              <img src="/placeholder.png"
+                   class="card-img-top"
+                   style="height: 300px; object-fit: cover;"
+                   alt="No Image">
+            <% end %>
+
+            <!-- Card Body -->
+            <div class="card-body">
+              <h5 class="card-title"><%= item.name %></h5>
+              <p class="card-text fw-bold mb-2">₹<%= item.price %></p>
+            </div>
+
+            <!-- Card Footer: Add to Cart Button -->
+            <div class="card-footer bg-white border-0 text-center">
+              <%= button_to "Add to Cart",
+                            add_item_cart_path(item_id: item.id),
+                            method: :post,
+                            class: "btn btn-primary btn-sm w-100" %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <p class="alert alert-warning text-center">No menu items are available at this time.</p>
+  <% end %>
+</div>

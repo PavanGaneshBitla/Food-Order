@@ -1,0 +1,2 @@
+module RestaurantOwners::DashboardHelper
+end

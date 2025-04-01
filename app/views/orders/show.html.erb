@@ -1,0 +1,19 @@
+<div class="container my-5">
+  <div class="card shadow" style="background-color: rgba(0, 0, 0, 0.7);">
+    <div class="card-body text-light fw-bold">
+      <h1>Order #<%= @order.id %></h1>
+      <p>Status: <%= @order.status %></p>
+      <p>Total: ₹<%= @order.total %></p>
+      <p>Your order will be delivered in 40 minutes!</p>
+
+      <h2 class="mt-4">Items</h2>
+      <ul>
+        <% @order.order_items.each do |item| %>
+          <li>
+            <%= item.quantity %> x <%= item.menu_item.name %> (@₹<%= item.price %> each)
+          </li>
+        <% end %>
+      </ul>
+    </div>
+  </div>
+</div>

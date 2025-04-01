@@ -1,0 +1,30 @@
+<%= form_with model: [@restaurant, @menu_item], url: admin_restaurant_menu_item_path(@restaurant, @menu_item), method: :patch, local: true, html: { multipart: true } do |form| %>
+
+    <div class="mb-3">
+      <%= form.label :name, "Menu Item Name" %>
+      <%= form.text_field :name, class: "form-control" %>
+    </div>
+  
+    <div class="mb-3">
+      <%= form.label :price, "Price" %>
+      <%= form.number_field :price, step: 0.01, class: "form-control" %>
+    </div>
+  
+    <div class="mb-3">
+      <%= form.label :availability, "Available" %>
+      <%= form.check_box :availability %>
+    </div>
+  
+    <div class="mb-3">
+      <%= form.label :image, "Upload Image" %>
+      <%= form.file_field :image, class: "form-control" %>
+      
+      <% if @menu_item.image.attached? %>
+        <p>Current Image:</p>
+        <%= image_tag @menu_item.image, width: "150px", height: "150px" %>
+      <% end %>
+    </div>
+  
+    <%= form.submit "Update Menu Item", class: "btn btn-success" %>
+  <% end %>
+  

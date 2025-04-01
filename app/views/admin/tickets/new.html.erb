@@ -1,0 +1,69 @@
+<h1>Book a New Ticket</h1>
+
+<%= form_with(model: @ticket, url: admin_tickets_path, local: true) do |f| %>
+  <div class="form-group">
+    <%= f.label :user_id, "Select User" %>
+    <%= f.collection_select :user_id, User.all, :id, :name, { prompt: "Choose a user" }, class: "form-control", id: "user-select" %>
+  </div>
+
+  <div class="form-group">
+  <%= f.label :email, "User Email" %>
+  <%= f.email_field :email, class: "form-control", placeholder: "Enter user email" %>
+</div>
+
+  <div class="form-group">
+    <%= f.label :bus_operator_id, "Select Bus Operator" %>
+    <%= f.collection_select :bus_operator_id, BusOperator.all, :id, :name, { prompt: "Choose a bus operator" }, class: "form-control" %>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :seat_number %>
+    <%= f.number_field :seat_number, class: "form-control" %>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :price %>
+    <%= f.number_field :price, step: 0.01, class: "form-control" %>
+  </div>
+
+  <div class="field">
+    <%= f.label :gender %>
+    <%= f.select :gender, ["Male", "Female", "Other"], {}, class: "form-control" %>
+  </div>
+
+  <div class="field">
+    <%= f.label :destination_point %>
+    <%= f.text_field :destination_point, class: "form-control" %>
+  </div>
+
+  <div class="field">
+    <%= f.label :dropping_point %>
+    <%= f.text_field :dropping_point, class: "form-control" %>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :status %>
+    <%= f.select :status, ["Booked", "Cancelled"], class: "form-control" %>
+  </div>
+
+  <%= f.submit "Book Ticket", class: "btn btn-success" %>
+<% end %>
+
+<%= link_to "Back to Tickets", admin_tickets_path, class: "btn btn-secondary" %>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    document.getElementById("user-select").addEventListener("change", function() {
+      var userId = this.value;
+      if (userId) {
+        fetch(`/users/${userId}/email`)
+          .then(response => response.json())
+          .then(data => {
+            document.getElementById("user-email").value = data.email || "N/A";
+          });
+      } else {
+        document.getElementById("user-email").value = "";
+      }
+    });
+  });
+</script>

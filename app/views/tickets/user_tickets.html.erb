@@ -1,0 +1,30 @@
+<h2>My Tickets</h2>
+
+<% if @tickets.any? %>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>PNR</th>
+        <th>Seat Number</th>
+        <th>Price</th>
+        <th>Status</th>
+        <th>Destination</th>
+        <th>Dropping Point</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @tickets.each do |ticket| %>
+        <tr>
+          <td><%= ticket.pnr %></td>
+          <td><%= ticket.seat_number %></td>
+          <td>$<%= ticket.price %></td>
+          <td><%= ticket.status %></td>
+          <td><%= ticket.destination_point %></td>
+          <td><%= ticket.dropping_point %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>No tickets found.</p>
+<% end %>

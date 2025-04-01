@@ -1,0 +1,66 @@
+<div class="container my-5">
+ 
+  <!-- Responsive grid: 1 column on small screens, 3 columns on medium+ -->
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+    <% @menu_items.each do |menu_item| %>
+      <div class="col">
+        <div class="card h-100">
+
+          <!-- Item Image -->
+          <% if menu_item.image.attached? %>
+            <%= image_tag menu_item.image,
+                          class: "card-img-top",
+                          style: "height: 250px; object-fit: cover;",
+                          alt: menu_item.name %>
+          <% else %>
+            <!-- Placeholder image if none is attached -->
+            <img src="/placeholder.png"
+                 class="card-img-top"
+                 style="height: 250px; object-fit: cover;"
+                 alt="No Image">
+          <% end %>
+
+          <!-- Card Body -->
+          <div class="card-body">
+            <!-- Name -->
+            <h5 class="card-title"><%= menu_item.name %></h5>
+
+            <!-- Price -->
+            <p class="card-text fw-bold">
+              ₹<%= menu_item.price %>
+            </p>
+
+            <!-- Availability -->
+            <% if menu_item.availability %>
+              <span class="badge bg-success">Available</span>
+            <% else %>
+              <span class="badge bg-danger">Not Available</span>
+            <% end %>
+          </div>
+
+          <!-- Card Footer: Actions -->
+          <div class="card-footer text-center">
+            <!-- Edit -->
+            <%= link_to "Edit",
+                        edit_admin_restaurant_menu_item_path(@restaurant, menu_item),
+                        class: "btn btn-warning btn-sm me-1" %>
+
+            <!-- Delete -->
+            <%= link_to "Delete",
+                        admin_restaurant_menu_item_path(@restaurant, menu_item),
+                        method: :delete,
+                        data: { confirm: "Are you sure?" },
+                        class: "btn btn-danger btn-sm" %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <!-- Button to add new menu item -->
+  <div class="text-center mt-4">
+    <%= link_to "Add New Menu Item",
+                new_admin_restaurant_menu_item_path(@restaurant),
+                class: "btn btn-primary btn-lg" %>
+  </div>
+</div>

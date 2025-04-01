@@ -1,0 +1,35 @@
+<%= form_with model: [@restaurant, @menu_item],
+              url: admin_restaurant_menu_items_path(@restaurant),
+              local: true, 
+              html: { multipart: true } do |form| %>
+
+  <!-- Name -->
+  <div>
+    <%= form.label :name, "Menu Item Name" %>
+    <%= form.text_field :name %>
+  </div>
+
+  <!-- Price -->
+  <div>
+    <%= form.label :price, "Price" %>
+    <%= form.number_field :price, step: 0.01 %>
+  </div>
+
+  <!-- Availability -->
+  <div>
+    <%= form.label :availability, "Available" %>
+    <%= form.check_box :availability %>
+  </div>
+
+  <!-- Active Storage File Field -->
+  <div>
+    <%= form.label :image, "Upload Image" %>
+    <%= form.file_field :image %>
+    <% if @menu_item.image.attached? %>
+      <p>Current Image:</p>
+      <%= image_tag @menu_item.image, width: 150, height: 150 %>
+    <% end %>
+  </div>
+
+  <%= form.submit "Save Menu Item" %>
+<% end %>

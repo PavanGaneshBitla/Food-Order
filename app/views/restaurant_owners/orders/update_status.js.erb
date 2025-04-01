@@ -1,0 +1,5 @@
+// Find the row of the order and update the status badge
+$("#order-<%= @order.id %> .status-badge")
+  .removeClass("bg-warning bg-success bg-danger bg-info")
+  .addClass("<%= @order.status == 'Accepted' ? 'bg-success' : 'bg-danger' %>")
+  .text("<%= @order.status.capitalize %>");

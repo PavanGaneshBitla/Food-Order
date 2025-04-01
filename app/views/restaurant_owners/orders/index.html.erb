@@ -1,0 +1,70 @@
+<div class="container my-5">
+  <h1 class="mb-4 fw-bold" style="color: yellow;">Orders</h1>
+  
+  <% if @orders.any? %>
+    <table class="table table-dark table-hover">
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Placed At</th>
+          <th>Status</th>
+          <th>Items</th>
+          <th>Total Amount</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @orders.each do |order| %>
+          <tr>
+            <td>#<%= order.id %></td>
+            <td><%= order.created_at.strftime("%d %b %Y %H:%M") %></td>
+            <td>
+              <% if order.status == "Confirmed" %>
+                <span class="badge bg-info">Confirmed</span>
+              <% elsif order.status == "Accepted" %>
+                <span class="badge bg-success">Accepted</span>
+              <% elsif order.status == "Delivered" %>
+                <span class="badge bg-primary">Delivered</span>
+              <% else %>
+                <span class="badge <%= order.status == 'pending' ? 'bg-warning' : order.status == 'rejected' ? 'bg-danger' : 'bg-secondary' %>">
+                  <%= order.status.capitalize %>
+                </span>
+              <% end %>
+            </td>
+            <td>
+              <ul class="list-unstyled">
+                <% order.order_items.each do |item| %>
+                  <li><strong><%= item.menu_item.name if item.menu_item %></strong> (x<%= item.quantity %>)</li>
+                <% end %>
+              </ul>
+            </td>
+            <td>₹<%= order.order_items.sum { |item| item.price * item.quantity } %></td>
+            <td>
+              <% if order.status.downcase == "pending" || order.status.downcase == "paid" %>
+                <%= form_with url: update_status_restaurant_owners_order_path(order), method: :patch, local: true do %>
+                  <%= hidden_field_tag :status, "Accepted" %>
+                  <%= submit_tag "Accept", class: "btn btn-success btn-sm" %>
+                <% end %>
+
+                <%= form_with url: update_status_restaurant_owners_order_path(order), method: :patch, local: true do %>
+                  <%= hidden_field_tag :status, "Rejected" %>
+                  <%= submit_tag "Reject", class: "btn btn-danger btn-sm", data: { confirm: "Are you sure?" } %>
+                <% end %>
+              <% elsif order.status == "Confirmed" || order.status == "Accepted" %>
+                <%= button_to "Mark as Delivered", 
+                    restaurant_owners_order_mark_delivered_path(id: order.id, order_id: order.id), 
+                    method: :patch, 
+                    class: "btn btn-success btn-sm", 
+                    data: { confirm: "Are you sure the order has been delivered?" } %>
+              <% else %>
+                <span class="badge bg-primary">Delivered</span>
+              <% end %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <p class="alert alert-info">No orders available for your restaurant.</p>
+  <% end %>
+</div>

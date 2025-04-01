@@ -1,0 +1,60 @@
+<h1>Edit Ticket</h1>
+
+<%= form_with(model: [:admin, @ticket], local: true) do |form| %>
+  <% if @ticket.errors.any? %>
+    <div class="errors">
+      <h2><%= pluralize(@ticket.errors.count, "error") %> prohibited this ticket from being saved:</h2>
+      <ul>
+        <% @ticket.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+<div class="form-group">
+  <%= form.label :pnr, "PNR Number" %>
+  <%= form.text_field :pnr, class: "form-control", readonly: true, value: @ticket.pnr || "Auto-Generated" %>
+</div>
+
+
+  <div>
+    <%= form.label :seat_number %>
+    <%= form.text_field :seat_number, class: "form-control" %>
+  </div>
+
+  <div>
+    <%= form.label :price %>
+    <%= form.number_field :price, class: "form-control" %>
+  </div>
+
+  <div>
+    <%= form.label :status %>
+    <%= form.text_field :status, class: "form-control" %>
+  </div>
+
+  <div class="form-group">
+  <%= f.label :pnr, "PNR Number" %>
+  <%= f.text_field :pnr, class: "form-control", readonly: true %>
+</div>
+
+  <div>
+    <%= form.label :gender %>
+    <%= form.text_field :gender, class: "form-control" %>
+  </div>
+
+  <div>
+    <%= form.label :destination_point %>
+    <%= form.text_field :destination_point, class: "form-control" %>
+  </div>
+
+  <div>
+    <%= form.label :dropping_point %>
+    <%= form.text_field :dropping_point, class: "form-control" %>
+  </div>
+
+  <div>
+    <%= form.submit 'Update Ticket', class: "btn btn-primary" %>
+  </div>
+<% end %>
+
+<%= link_to 'Back to All Tickets', admin_tickets_path, class: "btn btn-secondary" %>

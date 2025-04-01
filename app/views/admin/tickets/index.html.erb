@@ -1,0 +1,35 @@
+<h1 class="my-4">All Tickets</h1>
+
+<%= link_to 'New Ticket', new_admin_ticket_path, class: 'btn btn-primary mb-4' %>
+
+<table class="table table-striped table-bordered table-hover">
+  <thead class="thead-dark">
+    <tr>
+      <th scope="col">PNR</th>
+      <th scope="col">Email</th>
+      <th scope="col">Seat Number</th>
+      <th scope="col">Price</th>
+      <th scope="col">Status</th>
+      <th scope="col">Destination</th>
+      <th scope="col">Dropping Point</th>
+      <th scope="col">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @tickets.each do |ticket| %>
+      <tr>
+        <td><%= ticket.pnr %></td>
+        <td><%= ticket.email || ticket.user&.email || 'N/A' %></td>
+        <td><%= ticket.seat_number %></td>
+        <td><%= number_to_currency(ticket.price) %></td>
+        <td><%= ticket.status.capitalize %></td>
+        <td><%= ticket.destination_point %></td>
+        <td><%= ticket.dropping_point %></td>
+        <td class="text-center">
+          <%= link_to 'Show', admin_ticket_path(ticket), class: 'btn btn-info btn-sm' %>
+          <%= button_to 'Delete', admin_ticket_path(ticket), method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-danger btn-sm' %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

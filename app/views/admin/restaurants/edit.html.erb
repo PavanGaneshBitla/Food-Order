@@ -1,0 +1,30 @@
+<h1>Edit Restaurant</h1>
+
+<%= form_for [:admin, @restaurant] do |f| %>
+  <div>
+    <%= f.label :name %>
+    <%= f.text_field :name %>
+  </div>
+
+  <div>
+    <%= f.label :location %>
+    <%= f.text_field :location %>
+  </div>
+
+  <div>
+    <%= f.label :phone_number %>
+    <%= f.text_field :phone_number %>
+  </div>
+
+  <div>
+    <%= f.label :bus_halt %>
+    <%= f.text_field :bus_halt %>
+  </div>
+
+  <div>
+    <%= f.label :image %>
+    <%= f.file_field :image %>
+  </div>
+
+  <%= f.submit "Update Restaurant" %>
+<% end %>

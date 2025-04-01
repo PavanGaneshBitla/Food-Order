@@ -1,0 +1,30 @@
+<%= form_with model: @restaurant, url: admin_restaurants_path, local: true, html: { multipart: true } do |f| %>
+  <p>
+    <%= f.label :name %><br>
+    <%= f.text_field :name %>
+  </p>
+
+  <p>
+    <%= f.label :location %><br>
+    <%= f.text_field :location %>
+  </p>
+
+  <p>
+    <%= f.label :phone_number %><br>
+    <%= f.text_field :phone_number %>
+  </p>
+
+  <p>
+    <%= f.label :bus_halt %><br>
+    <%= f.text_field :bus_halt %>
+  </p>
+
+  <p>
+    <%= f.label :restaurant_image, "Upload Restaurant Image" %><br>
+    <%= f.file_field :restaurant_image %>
+  </p>
+
+  <p>
+    <%= f.submit "Save Restaurant", class: "btn btn-primary" %>
+  </p>
+<% end %>

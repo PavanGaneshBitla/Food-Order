@@ -1,0 +1,18 @@
+<h1><%= @restaurant.name %></h1>
+
+<div class="card">
+  <div class="card-body">
+    <% if @restaurant.image.attached? %>
+      <img src="<%= url_for(@restaurant.image) %>" class="img-fluid rounded" alt="Restaurant Image" style="max-width: 300px;">
+    <% else %>
+      <p>No image available</p>
+    <% end %>
+
+    <p><strong>📍 Location:</strong> <%= @restaurant.location %></p>
+    <p><strong>📞 Phone:</strong> <%= @restaurant.phone_number %></p>
+    <p><strong>🚌 Bus Halt:</strong> <%= @restaurant.bus_halt %></p>
+    
+    <%= link_to "Edit", edit_restaurant_path(@restaurant), class: "btn btn-warning" %>
+    <%= link_to "Back to List", restaurants_path, class: "btn btn-secondary" %>
+  </div>
+</div>

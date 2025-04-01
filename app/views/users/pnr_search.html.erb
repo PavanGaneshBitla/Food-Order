@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodBus - Search Restaurants</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="<%= asset_path 'styles.css' %>">
+</head>
+<body>
+
+<div class="container mt-5">
+    <!-- PNR and Halt Location Form -->
+    <div class="text-center">
+        <h2>Order Food on Your Bus Journey</h2>
+        <p>Enter your PNR Number and Halt Location to find nearby restaurants.</p>
+        
+        <form class="row g-3 justify-content-center">
+            <div class="col-md-4">
+                <input type="text" class="form-control" placeholder="Enter PNR Number" required>
+            </div>
+            <div class="col-md-4">
+                <input type="text" class="form-control" placeholder="Enter Halt Location" required>
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary">Search</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Order Steps -->
+    <section class="mt-5 text-center">
+        <h3>Order food in bus with easy steps</h3>
+        <div class="d-flex justify-content-center flex-wrap">
+            <div class="step-box">
+                <img src="<%= asset_path 'pnr.png' %>" alt="Enter PNR">
+                <p>Enter Your PNR</p>
+            </div>
+            <div class="step-box">
+                <img src="<%= asset_path 'restaurant.png' %>" alt="Select Restaurant">
+                <p>Select Restaurant</p>
+            </div>
+            <div class="step-box">
+                <img src="<%= asset_path 'payment.png' %>" alt="Make Payment">
+                <p>Make Payment</p>
+            </div>
+            <div class="step-box">
+                <img src="<%= asset_path 'delivery.png' %>" alt="On-Seat Delivery">
+                <p>On-Seat Delivery</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bus Information Services -->
+    <section class="mt-5">
+        <h3 class="text-center">Bus Information Services</h3>
+        <div class="d-flex justify-content-center flex-wrap">
+            <div class="info-box">
+                <img src="<%= asset_path 'pnr_check.png' %>" alt="Check PNR">
+                <p>Check PNR Status</p>
+            </div>
+            <div class="info-box">
+                <img src="<%= asset_path 'bus_status.png' %>" alt="Bus Status">
+                <p>Check Bus Running Status</p>
+            </div>
+            <div class="info-box">
+                <img src="<%= asset_path 'schedule.png' %>" alt="Bus Schedule">
+                <p>Bus Schedule</p>
+            </div>
+            <div class="info-box">
+                <img src="<%= asset_path 'station.png' %>" alt="Bus Stations">
+                <p>Bus Stations Info</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Offers Section -->
+    <section class="mt-5">
+        <h3 class="text-center">% Great Offers</h3>
+        <div class="d-flex justify-content-center flex-wrap">
+            <div class="offer-box">
+                <img src="<%= asset_path 'offer1.png' %>" alt="Offer 1">
+            </div>
+            <div class="offer-box">
+                <img src="<%= asset_path 'offer2.png' %>" alt="Offer 2">
+            </div>
+            <div class="offer-box">
+                <img src="<%= asset_path 'offer3.png' %>" alt="Offer 3">
+            </div>
+        </div>
+    </section>
+</div>
+
+</body>
+</html>

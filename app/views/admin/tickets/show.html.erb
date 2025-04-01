@@ -1,0 +1,13 @@
+<h1>Ticket Details</h1>
+
+<p><strong>Pnr:</strong> <%= @ticket.pnr %></p>
+<p><strong>Seat Number:</strong> <%= @ticket.seat_number %></p>
+<p><strong>Price:</strong> <%= @ticket.price %></p>
+<p><strong>Status:</strong> <%= @ticket.status %></p>
+<p><strong>Gender:</strong> <%= @ticket.gender %></p>
+<p><strong>Destination Point:</strong> <%= @ticket.destination_point %></p>
+<p><strong>Dropping Point:</strong> <%= @ticket.dropping_point %></p>
+<p><strong>Email:</strong> <%= @ticket.email || @ticket.user.email if @ticket.user %></p>
+
+<%= link_to 'Edit', edit_admin_ticket_path(@ticket), class: 'btn btn-warning' %> |
+<%= link_to 'Back to All Tickets', admin_tickets_path, class: 'btn btn-secondary' %>

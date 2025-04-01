@@ -1,0 +1,66 @@
+<div class="container my-5">
+<style>
+  /* Set placeholder text to a light white with a bit of transparency */
+  ::placeholder {
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: normal;
+  }
+</style>
+
+  
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <!-- Card with semi-transparent black background -->
+      <div class="card shadow" style="background-color: rgba(0, 0, 0, 1);">
+        <div class="card-body text-light">
+          <h1 class="text-center mb-4">Payment</h1>
+
+          <% if flash[:error] %>
+            <div class="alert alert-danger">
+              <%= flash[:error] %>
+            </div>
+          <% end %>
+
+          <p class="fs-5 text-center">Total: ₹<%= @total_amount %></p>
+
+          <%= form_with url: payments_path, method: :post, local: true do |f| %>
+            <div class="mb-3">
+              <%= f.label :first_name, "First Name", class: "form-label text-light fw-bold", style: "font-size: 1.2rem;" %>
+              <%= text_field_tag "credit_card[first_name]", nil, class: "form-control bg-transparent text-light border-light", placeholder: "Enter your first name" %>
+            </div>
+
+            <div class="mb-3">
+              <%= f.label :last_name, "Last Name", class: "form-label text-light fw-bold", style: "font-size: 1.2rem;" %>
+              <%= text_field_tag "credit_card[last_name]", nil, class: "form-control bg-transparent text-light border-light", placeholder: "Enter your last name" %>
+            </div>
+
+            <div class="mb-3">
+              <%= f.label :number, "Card Number", class: "form-label text-light fw-bold", style: "font-size: 1.2rem;" %>
+              <%= text_field_tag "credit_card[number]", nil, class: "form-control bg-transparent text-light border-light", placeholder: "4111111111111111" %>
+            </div>
+
+            <div class="row">
+              <div class="col mb-3">
+                <%= f.label :month, "Exp Month", class: "form-label text-light fw-bold", style: "font-size: 1.2rem;" %>
+                <%= text_field_tag "credit_card[month]", nil, class: "form-control bg-transparent text-light border-light", placeholder: "MM" %>
+              </div>
+              <div class="col mb-3">
+                <%= f.label :year, "Exp Year", class: "form-label text-light fw-bold", style: "font-size: 1.2rem;" %>
+                <%= text_field_tag "credit_card[year]", nil, class: "form-control bg-transparent text-light border-light", placeholder: "YYYY" %>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <%= f.label :cvv, "CVV", class: "form-label text-light fw-bold", style: "font-size: 1.2rem;" %>
+              <%= text_field_tag "credit_card[cvv]", nil, class: "form-control bg-transparent text-light border-light", placeholder: "123" %>
+            </div>
+
+            <div class="text-center mt-4">
+              <%= f.submit "Pay Now", class: "btn btn-success btn-lg" %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

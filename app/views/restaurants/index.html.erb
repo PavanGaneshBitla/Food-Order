@@ -1,0 +1,55 @@
+
+<% approved_restaurants = @restaurants.select { |restaurant| restaurant.status == "approved" } %>
+
+<div class="container">
+  <!-- Responsive grid: 1 column on small screens, 3 columns on md+ -->
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+    <% if approved_restaurants.present? %>
+      <% approved_restaurants.each do |restaurant| %>
+        <div class="col">
+          <div class="card h-100 shadow-sm">
+            <!-- Restaurant Image -->
+            <% if restaurant.image.attached? %>
+              <%= image_tag restaurant.image,
+                            class: "card-img-top",
+                            alt: "#{restaurant.name} Image",
+                            style: "height: 300px; object-fit: cover;" %>
+            <% else %>
+              <%= image_tag "default_restaurant.jpg",
+                            class: "card-img-top",
+                            alt: "Default Restaurant Image",
+                            style: "height: 300px; object-fit: cover;" %>
+            <% end %>
+
+            <!-- Card Body -->
+            <div class="card-body">
+              <h3 class="card-title text-center"><%= restaurant.name %></h3>
+              <p class="card-text mb-1">
+                <strong>📍 Location:</strong> <%= restaurant.location %>
+              </p>
+              <p class="card-text mb-1">
+                <strong>📞 Contact:</strong> <%= restaurant.phone_number %>
+              </p>
+              <p class="card-text mb-1">
+                <strong>🚌 Bus Halt:</strong> <%= restaurant.bus_halt %>
+              </p>
+            </div>
+
+            <!-- Card Footer: "Order Now" -->
+            <div class="card-footer bg-white border-0 text-center">
+              <%= link_to "Order Now",
+                          restaurant_path(restaurant),
+                          class: "btn btn-success btn-lg w-100" %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    <% else %>
+      <div class="col-12 text-center">
+        <p class="alert alert-warning">
+          No restaurants found at this location. Try again.
+        </p>
+      </div>
+    <% end %>
+  </div>
+</div>

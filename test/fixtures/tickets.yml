@@ -1,0 +1,17 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  user_id: 1
+  bus_operator_id: 1
+  seat_number: MyString
+  price: 9.99
+  status: MyString
+  pnr: MyString
+
+two:
+  user_id: 1
+  bus_operator_id: 1
+  seat_number: MyString
+  price: 9.99
+  status: MyString
+  pnr: MyString

@@ -1,0 +1,32 @@
+<!-- File: app/views/home/index.html.erb (example) -->
+<div class="container my-5" style="max-width: 600px;">
+  <div class="card shadow">
+    <div class="card-body p-4">
+      <h1 class="text-center mb-4">Find Restaurants Near Your Bus Stop</h1>
+
+      <!-- If you have flash messages for errors or alerts, display them here -->
+      <% if flash[:alert] %>
+        <div class="alert alert-danger">
+          <%= flash[:alert] %>
+        </div>
+      <% end %>
+
+      <!-- Search Form -->
+      <%= form_with url: restaurants_path, method: :get, local: true do |form| %>
+        <div class="mb-3">
+          <%= form.label :pnr_number, "PNR Number", class: "form-label" %>
+          <%= form.text_field :pnr_number, class: "form-control", placeholder: "Enter PNR Number", value: params[:pnr_number] %>
+        </div>
+
+        <div class="mb-3">
+          <%= form.label :halt_location, "Halt Location", class: "form-label" %>
+          <%= form.text_field :halt_location, class: "form-control", placeholder: "Enter Halt Location", value: params[:halt_location] %>
+        </div>
+
+        <div class="text-center mt-4">
+          <%= form.submit "Search", class: "btn btn-success btn-lg" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

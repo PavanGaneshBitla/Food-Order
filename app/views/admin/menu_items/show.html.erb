@@ -1,0 +1,14 @@
+<h1>Menu Item Details</h1>
+
+<p><strong>Name:</strong> <%= @menu_item.name %></p>
+<p><strong>Price:</strong> ₹<%= @menu_item.price %></p>
+
+<p><strong>Image:</strong></p>
+<% if @menu_item.image.attached? %>
+  <%= image_tag @menu_item.image, width: 200, height: 200, class: "img-thumbnail" %>
+<% else %>
+  <p>No Image Available</p>
+<% end %>
+
+<%= link_to "Edit", edit_admin_restaurant_menu_item_path(@restaurant, @menu_item), class: "btn btn-warning" %>
+<%= link_to "Back to Menu Items", admin_restaurant_menu_items_path(@restaurant), class: "btn btn-secondary" %>
